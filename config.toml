@@ -49,13 +49,18 @@ A-l = "jump_view_right"
 A-h = "jump_view_left"
 
 # Easy log like console.log("selected text");
-C-l = ":pipe ~/scripts/logger.sh %{buffer_name}"
+C-l = ["trim_selections", ":pipe ~/scripts/logger.sh %{buffer_name}"]
 
 # Copy current buffer(file) name (strip whitespace/newlines)
 C-n = [":sh echo %{buffer_name} | tr -d '\\n' | pbcopy"]
 
-# Delete current buffer
-A-backspace = [":sh rm %{buffer_name}", ":buffer-close"]
+# Format file using eslint
+A-S-f = [":write", ":sh eslint --fix %{buffer_name}", ":reload"]
+# Format file using biome
+A-S-b = [":write", ":sh bunx --bun @biomejs/biome format --write %{buffer_name}", ":reload"]
+
+# Delete current buffer (backup kept for 24 hours)
+A-backspace = [":sh ~/scripts/helix-del-backup.sh \"%{buffer_name}\"", ":buffer-close"]
 
 # Close current buffer
 S-backspace = [":buffer-close"]
@@ -141,7 +146,7 @@ cursor-line = "error"
 
 # Configure the status line
 [editor.statusline]
-# left = ["mode", "version-control", "spinner"]
+left = ["mode", "version-control", "current-working-directory", "file-name", "spinner"]
 # right = ["total-line-numbers", "diagnostics", "selections", "position", "file-type"]
 center = ["file-modification-indicator"]
 right = ["total-line-numbers", "diagnostics", "selections", "position", "file-encoding", "file-line-ending", "file-type"]
@@ -155,13 +160,13 @@ workspace-diagnostics = ["warning", "error"]
 hidden = false
 
 [editor.lsp]
-auto-document-highlight = true
+# autr-document-highlight = true
 display-progress-messages = true
 
-# [editor.inline-blame]
-# show = "cursor-line"
-# auto-fetch = true
-# format = "{author}, {time-ago} • {title} • {commit}"
+[editor.inline-blame]
+show = "cursor-line"
+auto-fetch = true
+format = "{author}, {time-ago} • {title} • {commit}"
 
 # Text wrap
 [editor.soft-wrap]
@@ -179,7 +184,6 @@ wrap-indicator = "↪ "  # set wrap-indicator to "" to hide it
 # none: TypeableCommand > name
 
 # path = "full"
-
 
 [icons.vcs]
 enabled = true
