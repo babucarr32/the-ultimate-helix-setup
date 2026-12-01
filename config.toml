@@ -3,7 +3,7 @@ theme = "andromeda"
 
 # Goto popover
 [keys.normal.space]
-"K" = ["goto_hover"]
+# "K" = ["goto_hover"]
 
 [keys.normal]
 C-j = ["extend_to_line_bounds", "delete_selection", "paste_after"]
@@ -57,6 +57,9 @@ C-n = [":sh echo %{buffer_name} | tr -d '\\n' | pbcopy"]
 # Delete current buffer
 A-backspace = [":sh rm %{buffer_name}", ":buffer-close"]
 
+# Close current buffer
+S-backspace = [":buffer-close"]
+
 # JSX comment
 S-d = ["toggle_block_comments", "surround_add"]
 
@@ -76,6 +79,9 @@ pagedown = "no_op"
 left = "no_op"
 home = "no_op"
 pageup = "no_op"
+
+# Goto Hover --------------------- For patch --------------------
+S-g = ["goto_hover"]
 
 [keys.insert]
 # Exit insert mode
@@ -113,10 +119,11 @@ end = "no_op"
 
 [editor]
 # Welcome screen
-welcome-screen = true
+# welcome-screen = true
 end-of-line-diagnostics = "hint"
 mouse = false
 middle-click-paste = false
+line-number = "relative"
 # Show indentation lines
 indent-guides.render = true
 # indent-guides.character = "│"  # Character to use for the guide line
@@ -125,18 +132,64 @@ indent-guides.render = true
 # "┆" - Dashed vertical line
 # "┊" - Dotted vertical line
 # "|" - Simple pipe characte
+bufferline = "always"
+color-modes = true
+popup-border = 'popup'
 
 [editor.inline-diagnostics]
 cursor-line = "error"
 
 # Configure the status line
 [editor.statusline]
-right = ["total-line-numbers", "diagnostics", "selections", "position", "file-type"]
+# left = ["mode", "version-control", "spinner"]
+# right = ["total-line-numbers", "diagnostics", "selections", "position", "file-type"]
+center = ["file-modification-indicator"]
+right = ["total-line-numbers", "diagnostics", "selections", "position", "file-encoding", "file-line-ending", "file-type"]
+mode.normal = "NORMAL"
+mode.insert = "INSERT"
+mode.select = "SELECT"
+diagnostics = ["warning", "error"]
+workspace-diagnostics = ["warning", "error"]
 
 [editor.file-picker]
-# hidden = false
+hidden = false
 
-[editor.inline-blame]
-show = "cursor-line"
-auto-fetch = true
-format = "{author}, {time-ago} • {title} • {commit}"
+[editor.lsp]
+auto-document-highlight = true
+display-progress-messages = true
+
+# [editor.inline-blame]
+# show = "cursor-line"
+# auto-fetch = true
+# format = "{author}, {time-ago} • {title} • {commit}"
+
+# Text wrap
+[editor.soft-wrap]
+enable = true
+max-wrap = 25 # increase value to reduce forced mid-word wrapping
+max-indent-retain = 0
+wrap-indicator = "↪ "  # set wrap-indicator to "" to hide it
+
+# --------------------------------------- For patch -------------------------------------------
+# [editor.breadcrumb]
+# enabled = true
+
+# full: helix-term > src > commands > typed.rs > TypeableCommand > name
+# file: typed.rs > TypeableCommand > name
+# none: TypeableCommand > name
+
+# path = "full"
+
+
+[icons.vcs]
+enabled = true
+icon = "⌬"
+
+[icons.fs]
+enabled = true
+
+[icons.diagnostic]
+warn = "▲"
+
+[icons.ui.virtual]
+ruler = "|"
