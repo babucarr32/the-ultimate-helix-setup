@@ -19,6 +19,8 @@ fi
 
 echo "Gathering files (respecting .gitignore and excluding binaries)..."
 
+# Collect files that actually contain the search pattern
+# This avoids processing files unnecessarily and ensures we only touch text files
 FILES=$(rg --files-with-matches --fixed-strings "$SEARCH" "$TARGET_DIR" 2>/dev/null)
 
 if [[ -z "$FILES" ]]; then
@@ -46,4 +48,3 @@ echo "$FILES" | while IFS= read -r FILE; do
 done
 
 echo "Done! Replaced '$SEARCH' with '$REPLACE' in matching text files."
-
